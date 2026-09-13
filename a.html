@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayurvedic Case Sheet – Priya Nair</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --gold-pale: #f5e9c0;
+    --gold-muted: #e8d48a;
+    --cream: #faf6ed;
+    --cream-2: #f3ece0;
+    --parchment: #ede3ce;
+    --brown-dark: #2e1f0a;
+    --brown-mid: #5c3d1a;
+    --brown-light: #8a6640;
+    --brown-muted: #b8946a;
+    --white: #ffffff;
+    --border: #d9c799;
+    --shadow: rgba(90,60,10,0.10);
+    --shadow-md: rgba(90,60,10,0.16);
+    --red-soft: #f9ece8;
+    --red-border: #e8b8a8;
+    --red-text: #8a3020;
+    --green-soft: #eaf3e4;
+    --green-border: #b8d8a8;
+    --green-text: #2a6020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    padding: 40px 24px 60px;
+    background-image:
+      radial-gradient(ellipse at 85% 5%, rgba(212,160,23,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 95%, rgba(184,134,11,0.05) 0%, transparent 50%);
+  }
+
+  .page { max-width: 960px; margin: 0 auto; }
+
+  /* ── Print button ── */
+  .print-bar {
+    display: flex; justify-content: flex-end; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .btn {
+    padding: 9px 20px; border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84em; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.04em; transition: all 0.2s; border: none;
+  }
+  .btn-primary { background: var(--gold); color: #fff; }
+  .btn-primary:hover { background: var(--brown-mid); }
+  .btn-secondary { background: var(--white); color: var(--brown-mid); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--cream-2); }
+
+  /* ── Letterhead ── */
+  .letterhead {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--gold);
+    border-radius: 16px 16px 0 0;
+    padding: 32px 36px 24px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  }
+  .clinic-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9em; font-weight: 700;
+    color: var(--brown-dark); line-height: 1.1;
+  }
+  .clinic-name span { color: var(--gold); }
+  .clinic-sub { font-size: 0.8em; color: var(--brown-muted); letter-spacing: 0.05em; margin-top: 4px; font-weight: 300; }
+  .clinic-meta { text-align: right; font-size: 0.8em; color: var(--brown-light); line-height: 1.8; }
+  .clinic-meta strong { color: var(--brown-dark); }
+
+  /* ── Sheet title banner ── */
+  .sheet-title {
+    background: var(--gold-pale);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 10px 36px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sheet-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2em; font-weight: 700;
+    color: var(--brown-mid); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .case-no { font-size: 0.8em; color: var(--brown-light); font-weight: 500; }
+  .case-no span { color: var(--gold); font-weight: 700; }
+
+  /* ── Main card ── */
+  .main-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    padding: 32px 36px 40px;
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+
+  /* ── Section header ── */
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin: 28px 0 14px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .section-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.08em; font-weight: 700;
+    color: var(--brown-dark); letter-spacing: 0.04em; text-transform: uppercase;
+    flex: 1;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--parchment); }
+
+  /* ── Grid layouts ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* ── Field ── */
+  .field {
+    background: var(--cream);
+    border: 1px solid var(--parchment);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .field label {
+    display: block; font-size: 0.72em; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--brown-muted); margin-bottom: 5px;
+  }
+  .field .val {
+    font-size: 0.93em; color: var(--brown-dark); font-weight: 500; line-height: 1.4;
+  }
+  .field .val em { font-style: italic; color: var(--brown-light); font-weight: 300; }
+  .field.accent { border-left: 3px solid var(--gold); }
+  .field.alert { background: var(--red-soft); border-color: var(--red-border); }
+  .field.alert label { color: var(--red-text); }
+  .field.alert .val { color: var(--red-text); }
+  .field.good { background: var(--green-soft); border-color: var(--green-border); }
+  .field.good label { color: var(--green-text); }
+  .field.good .val { color: var(--green-text); }
+  .field.span2 { grid-column: span 2; }
+  .field.span3 { grid-column: span 3; }
+  .field.span4 { grid-column: span 4; }
+
+  /* ── Dosha bar ── */
+  .dosha-bars { display: flex; flex-direction: column; gap: 10px; }
+  .dosha-row { display: flex; align-items: center; gap: 12px; }
+  .dosha-label { font-size: 0.82em; font-weight: 600; color: var(--brown-mid); width: 70px; }
+  .dosha-track {
+    flex: 1; height: 10px; background: var(--parchment);
+    border-radius: 999px; overflow: hidden;
+  }
+  .dosha-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+  .vata-fill  { background: linear-gradient(to right, #c8a060, #b8860b); }
+  .pitta-fill { background: linear-gradient(to right, #d86030, #c04820); }
+  .kapha-fill { background: linear-gradient(to right, #4090c0, #206880); }
+  .dosha-pct { font-size: 0.8em; font-weight: 700; color: var(--brown-mid); width: 36px; text-align: right; }
+  .dosha-status { font-size: 0.72em; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+  .status-high   { background: #fde8e4; color: #a83020; border: 1px solid #e8a898; }
+  .status-normal { background: var(--green-soft); color: var(--green-text); border: 1px solid var(--green-border); }
+  .status-low    { background: #e8f0f8; color: #205080; border: 1px solid #a8c8e8; }
+
+  /* ── Symptom tags ── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+  .tag {
+    font-size: 0.78em; padding: 4px 11px; border-radius: 999px; font-weight: 500;
+    background: var(--parchment); color: var(--brown-mid); border: 1px solid var(--border);
+  }
+  .tag.primary { background: var(--gold-pale); color: var(--brown-mid); border-color: var(--gold-muted); }
+  .tag.alert   { background: var(--red-soft); color: var(--red-text); border-color: var(--red-border); }
+  .tag.good    { background: var(--green-soft); color: var(--green-text); border-color: var(--green-border); }
+
+  /* ── Nadi table ── */
+  .nadi-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+  .nadi-table th {
+    text-align: left; padding: 8px 12px;
+    background: var(--cream-2); color: var(--brown-light);
+    font-size: 0.75em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em;
+    border-bottom: 1px solid var(--parchment);
+  }
+  .nadi-table td {
+    padding: 9px 12px; color: var(--brown-dark);
+    border-bottom: 1px solid var(--parchment);
+    vertical-align: top;
+  }
+  .nadi-table tr:last-child td { border-bottom: none; }
+  .nadi-table tr:hover td { background: var(--cream); }
+  .nadi-table td:first-child { font-weight: 600; color: var(--brown-mid); }
+
+  /* ── Prescription box ── */
+  .rx-box {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-muted);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .rx-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1em; font-weight: 700;
+    color: var(--brown-dark); margin-bottom: 8px;
+  }
+  .rx-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 5px; }
+  .rx-name { font-size: 0.88em; font-weight: 500; color: var(--brown-dark); flex: 1; }
+  .rx-dose { font-size: 0.8em; color: var(--brown-light); flex: 1; text-align: center; }
+  .rx-timing { font-size: 0.8em; color: var(--brown-mid); font-style: italic; flex: 1; text-align: right; }
+
+  /* ── Divider ── */
+  .divider { height: 1px; background: var(--parchment); margin: 20px 0; }
+
+  /* ── Vitals grid ── */
+  .vital-card {
+    background: var(--cream);
+    border: 1px solid var(--parchment);
+    border-radius: 12px; padding: 14px 16px;
+    text-align: center;
+  }
+  .vital-card label { display: block; font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brown-muted); margin-bottom: 6px; font-weight: 600; }
+  .vital-val { font-family: 'Cormorant Garamond', serif; font-size: 1.7em; font-weight: 700; color: var(--brown-dark); }
+  .vital-unit { font-size: 0.7em; color: var(--brown-light); font-family: 'DM Sans', sans-serif; font-weight: 400; margin-left: 3px; }
+  .vital-ref { font-size: 0.72em; color: var(--brown-muted); margin-top: 3px; }
+
+  /* ── Signature block ── */
+  .sig-block {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 32px; padding-top: 20px;
+    border-top: 1px solid var(--parchment);
+  }
+  .sig-line { border-top: 1.5px solid var(--brown-muted); padding-top: 6px; min-width: 180px; text-align: center; font-size: 0.78em; color: var(--brown-light); }
+
+  /* ── Follow-up badge ── */
+  .followup-badge {
+    background: var(--gold-pale); border: 1px solid var(--gold-muted);
+    border-radius: 10px; padding: 12px 18px;
+    font-size: 0.88em; font-weight: 500; color: var(--brown-mid);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .followup-badge strong { color: var(--gold); font-weight: 700; }
+
+  /* ── Print styles ── */
+  @media print {
+    body { padding: 0; background: white; }
+    .print-bar { display: none; }
+    .letterhead { border-radius: 0; }
+    .main-card { box-shadow: none; border-radius: 0; }
+    .page { max-width: 100%; }
+  }
+
+  @media (max-width: 700px) {
+    .letterhead { flex-direction: column; }
+    .clinic-meta { text-align: left; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .field.span2, .field.span3, .field.span4 { grid-column: span 1; }
+    .main-card { padding: 22px 18px 32px; }
+    .sig-block { flex-direction: column; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Print controls -->
+  <div class="print-bar">
+    <button class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn btn-primary" onclick="window.history.back()">← Back</button>
+  </div>
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div>
+      <div class="clinic-name">Dhanvantari <span>Ayurveda</span> Clinic</div>
+      <div class="clinic-sub">Established 1998 · Traditional Ayurvedic Medicine & Panchakarma</div>
+    </div>
+    <div class="clinic-meta">
+      <div><strong>Dr. Meenakshi Rao, BAMS, MD (Ayu)</strong></div>
+      <div>42, Besant Nagar, Chennai – 600 090</div>
+      <div>+91 44 2445 8800 · dhanvantari@clinic.in</div>
+      <div>Reg. No.: TN/AYU/2003/0441</div>
+    </div>
+  </div>
+
+  <!-- Title banner -->
+  <div class="sheet-title">
+    <h2>Ayurvedic Case Sheet</h2>
+    <div class="case-no">Case No: <span>AYU-2024-0317</span> &nbsp;|&nbsp; Date: <span>18 April 2025</span> &nbsp;|&nbsp; Visit: <span>1st (New Patient)</span></div>
+  </div>
+
+  <!-- Main body -->
+  <div class="main-card">
+
+    <!-- 1. Patient Bio -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Patient Demographics</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-4">
+      <div class="field accent">
+        <label>Full Name</label>
+        <div class="val">Priya Nair</div>
+      </div>
+      <div class="field">
+        <label>Age / Gender</label>
+        <div class="val">34 yrs / Female</div>
+      </div>
+      <div class="field">
+        <label>Date of Birth</label>
+        <div class="val">12 March 1991</div>
+      </div>
+      <div class="field">
+        <label>Marital Status</label>
+        <div class="val">Married</div>
+      </div>
+      <div class="field">
+        <label>Occupation</label>
+        <div class="val">Software Engineer</div>
+      </div>
+      <div class="field">
+        <label>Religion / Caste</label>
+        <div class="val">Hindu / Nair</div>
+      </div>
+      <div class="field">
+        <label>Contact</label>
+        <div class="val">+91 98400 55210</div>
+      </div>
+      <div class="field">
+        <label>Referred By</label>
+        <div class="val">Self / Friend</div>
+      </div>
+      <div class="field span2">
+        <label>Address</label>
+        <div class="val">14/3, Kannadasan St., Velachery, Chennai – 600 042</div>
+      </div>
+      <div class="field">
+        <label>Education</label>
+        <div class="val">B.E. Computer Science</div>
+      </div>
+      <div class="field">
+        <label>Socioeconomic Status</label>
+        <div class="val">Upper Middle</div>
+      </div>
+    </div>
+
+    <!-- 2. Chief Complaint -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Chief Complaints (Pradhana Roga)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field alert">
+        <label>Primary Complaint</label>
+        <div class="val">Recurrent migraine headaches — pulsating, right-sided, with photophobia</div>
+      </div>
+      <div class="field alert">
+        <label>Duration</label>
+        <div class="val">2 years; attacks 3–4×/month, each lasting 6–18 hrs</div>
+      </div>
+      <div class="field alert">
+        <label>Severity (1–10)</label>
+        <div class="val">7–8 during attacks; associated nausea and vomiting</div>
+      </div>
+      <div class="field span3">
+        <label>Associated Symptoms</label>
+        <div class="tag-list" style="margin-top:6px;">
+          <span class="tag alert">Nausea</span>
+          <span class="tag alert">Vomiting (2–3 episodes)</span>
+          <span class="tag alert">Photophobia</span>
+          <span class="tag alert">Phonophobia</span>
+          <span class="tag">Irritability before onset</span>
+          <span class="tag">Excessive thirst</span>
+          <span class="tag">Disturbed sleep</span>
+          <span class="tag">Digital eye strain</span>
+          <span class="tag">Neck stiffness</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. History -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Medical History (Rogābhivṛtti)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Past History</label>
+        <div class="val">Childhood asthma (resolved at 14 yrs); PCOD diagnosed 2018 (managed with lifestyle)</div>
+      </div>
+      <div class="field">
+        <label>Family History</label>
+        <div class="val">Mother — migraine; Father — type 2 DM, hypertension; Maternal aunt — hypothyroidism</div>
+      </div>
+      <div class="field">
+        <label>Surgical History</label>
+        <div class="val">Nil significant</div>
+      </div>
+      <div class="field">
+        <label>Allergies (Asātmya)</label>
+        <div class="val">Cold dairy (triggers headache); strong perfumes; dust (sneezing)</div>
+      </div>
+      <div class="field span2">
+        <label>Current Medications</label>
+        <div class="val">Sumatriptan 50 mg (as needed, ~3–4×/month); Tab. Vitamin D3 60,000 IU (monthly)</div>
+      </div>
+    </div>
+
+    <!-- 4. Personal History -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Personal History (Vyaktigata Vrittanta)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-4">
+      <div class="field">
+        <label>Diet (Āhāra)</label>
+        <div class="val">Predominantly vegetarian; skips breakfast; heavy lunch; irregular dinner timing</div>
+      </div>
+      <div class="field">
+        <label>Sleep (Nidrā)</label>
+        <div class="val">6 hrs/night; wakes 2–3 AM; difficulty falling asleep before 12 AM</div>
+      </div>
+      <div class="field">
+        <label>Bowel (Malakriyā)</label>
+        <div class="val">Once daily; sometimes hard, dry stools; mild straining; no blood</div>
+      </div>
+      <div class="field">
+        <label>Urine (Mūtra)</label>
+        <div class="val">4–5×/day; pale yellow; no burning; adequate hydration</div>
+      </div>
+      <div class="field">
+        <label>Menstrual (Ṛtu)</label>
+        <div class="val">28–32 day cycle; 4–5 day flow; moderate; dysmenorrhoea on Day 1–2; headache premenstrually</div>
+      </div>
+      <div class="field">
+        <label>Exercise</label>
+        <div class="val">Sedentary; desk job 10 hrs/day; walks 10 mins occasionally</div>
+      </div>
+      <div class="field">
+        <label>Addiction</label>
+        <div class="val">2 cups of coffee/day; occasional alcohol (social, once in 2 weeks)</div>
+      </div>
+      <div class="field">
+        <label>Stress (Mānasa)</label>
+        <div class="val">High — work deadlines, remote work isolation; scores 7/10 on perceived stress scale</div>
+      </div>
+    </div>
+
+    <!-- 5. Ashtavidha Pariksha -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Ashtavidha Parīkṣā (Eight-Fold Examination)</h3>
+      <div class="section-line"></div>
+    </div>
+    <table class="nadi-table" style="border: 1px solid var(--parchment); border-radius: 10px; overflow: hidden;">
+      <thead>
+        <tr>
+          <th style="width:20%">Parameter</th>
+          <th style="width:35%">Sanskrit Term</th>
+          <th>Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pulse</td>
+          <td><em>Nāḍī Parīkṣā</em></td>
+          <td>Vāta-Pitta predominance; pulse: 82 bpm, irregular in rhythm; Vāta nāḍī tense, Pitta nāḍī active</td>
+        </tr>
+        <tr>
+          <td>Urine</td>
+          <td><em>Mūtra Parīkṣā</em></td>
+          <td>Pale yellow; occasional froth noted; pH 6.2; no sugar/protein on dipstick</td>
+        </tr>
+        <tr>
+          <td>Stool</td>
+          <td><em>Mala Parīkṣā</em></td>
+          <td>Dry, pellet-like on constipation days; Vāta-type mala; no ama apparent</td>
+        </tr>
+        <tr>
+          <td>Tongue</td>
+          <td><em>Jihvā Parīkṣā</em></td>
+          <td>Mild white coating at root (ama); slightly dry at edges; no tremors; reddish tip (Pitta)</td>
+        </tr>
+        <tr>
+          <td>Eyes</td>
+          <td><em>Dṛk Parīkṣā</em></td>
+          <td>Slightly reddened sclera (screen exposure); conjunctiva pale; no jaundice</td>
+        </tr>
+        <tr>
+          <td>General appearance</td>
+          <td><em>Ākṛti Parīkṣā</em></td>
+          <td>Lean, medium build; anxious expression; skin dry, rough (Vāta); hair — split ends noted</td>
+        </tr>
+        <tr>
+          <td>Voice</td>
+          <td><em>Śabda Parīkṣā</em></td>
+          <td>Clear; slightly fast-paced speech; occasional voice cracking (stress-related)</td>
+        </tr>
+        <tr>
+          <td>Skin / Touch</td>
+          <td><em>Sparśa Parīkṣā</em></td>
+          <td>Dry, slightly cold to touch on extremities; poor skin turgor; no pitting oedema</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. Prakriti -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Prakriti Assessment (Constitutional Type)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field accent">
+        <label>Prakriti (Constitution)</label>
+        <div class="val" style="font-family:'Cormorant Garamond',serif;font-size:1.2em;font-weight:700;">Vāta–Pitta Prakriti</div>
+        <div style="font-size:0.8em;color:var(--brown-light);margin-top:4px;">Primary: Vāta &nbsp;|&nbsp; Secondary: Pitta &nbsp;|&nbsp; Minor: Kapha</div>
+      </div>
+      <div class="field">
+        <label>Vikruti (Current Imbalance)</label>
+        <div class="val" style="font-family:'Cormorant Garamond',serif;font-size:1.1em;font-weight:600;color:var(--red-text);">Vāta ↑↑ · Pitta ↑</div>
+        <div style="font-size:0.8em;color:var(--brown-light);margin-top:4px;">Significant Vāta aggravation with Pitta involvement in Śiras (head region)</div>
+      </div>
+      <div class="field span2">
+        <label>Dosha Balance (Vikruti)</label>
+        <div class="dosha-bars" style="margin-top:10px;">
+          <div class="dosha-row">
+            <span class="dosha-label">Vāta</span>
+            <div class="dosha-track"><div class="dosha-fill vata-fill" style="width:72%;"></div></div>
+            <span class="dosha-pct">72%</span>
+            <span class="dosha-status status-high">High</span>
+          </div>
+          <div class="dosha-row">
+            <span class="dosha-label">Pitta</span>
+            <div class="dosha-track"><div class="dosha-fill pitta-fill" style="width:48%;"></div></div>
+            <span class="dosha-pct">48%</span>
+            <span class="dosha-status status-high">Elevated</span>
+          </div>
+          <div class="dosha-row">
+            <span class="dosha-label">Kapha</span>
+            <div class="dosha-track"><div class="dosha-fill kapha-fill" style="width:18%;"></div></div>
+            <span class="dosha-pct">18%</span>
+            <span class="dosha-status status-low">Low</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Vitals -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Clinical Vitals</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-4">
+      <div class="vital-card">
+        <label>Blood Pressure</label>
+        <div class="vital-val">118<span class="vital-unit">/74 mmHg</span></div>
+        <div class="vital-ref">Normal (&lt;120/80)</div>
+      </div>
+      <div class="vital-card">
+        <label>Pulse Rate</label>
+        <div class="vital-val">82<span class="vital-unit">bpm</span></div>
+        <div class="vital-ref">Normal (60–100)</div>
+      </div>
+      <div class="vital-card">
+        <label>Temperature</label>
+        <div class="vital-val">98.8<span class="vital-unit">°F</span></div>
+        <div class="vital-ref">Normal (97–99)</div>
+      </div>
+      <div class="vital-card">
+        <label>Respiratory Rate</label>
+        <div class="vital-val">17<span class="vital-unit">/min</span></div>
+        <div class="vital-ref">Normal (12–20)</div>
+      </div>
+      <div class="vital-card">
+        <label>Weight</label>
+        <div class="vital-val">54<span class="vital-unit">kg</span></div>
+        <div class="vital-ref">BMI: 20.8</div>
+      </div>
+      <div class="vital-card">
+        <label>Height</label>
+        <div class="vital-val">161<span class="vital-unit">cm</span></div>
+        <div class="vital-ref"></div>
+      </div>
+      <div class="vital-card">
+        <label>SpO₂</label>
+        <div class="vital-val">98<span class="vital-unit">%</span></div>
+        <div class="vital-ref">Normal (&gt;95%)</div>
+      </div>
+      <div class="vital-card">
+        <label>Blood Glucose (F)</label>
+        <div class="vital-val">88<span class="vital-unit">mg/dL</span></div>
+        <div class="vital-ref">Normal (70–100)</div>
+      </div>
+    </div>
+
+    <!-- 8. Sroto Dushti -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Sroto Duṣṭi (Channel Pathology)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field alert">
+        <label>Manovaha Srotas</label>
+        <div class="val">Vitiated — stress, anxiety, irregular lifestyle causing Vāta disturbance in mental channel</div>
+      </div>
+      <div class="field alert">
+        <label>Rasavaha Srotas</label>
+        <div class="val">Partial ama obstruction; irregular diet causing rasa dhātu imbalance</div>
+      </div>
+      <div class="field alert">
+        <label>Prāṇavaha Srotas</label>
+        <div class="val">Mild obstruction; history of asthma; Vāta + Kapha involvement noted</div>
+      </div>
+      <div class="field">
+        <label>Purīṣavaha Srotas</label>
+        <div class="val">Mild Vāta disturbance; episodic constipation; dry mala</div>
+      </div>
+      <div class="field">
+        <label>Ārtavaha Srotas</label>
+        <div class="val">Mild Vāta-Pitta disturbance; dysmenorrhoea, premenstrual headaches</div>
+      </div>
+      <div class="field good">
+        <label>Medovaha Srotas</label>
+        <div class="val">No significant vitiation; BMI normal; lipid profile within range</div>
+      </div>
+    </div>
+
+    <!-- 9. Diagnosis -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Diagnosis (Roga Nirṇaya)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field accent">
+        <label>Āyurvedic Diagnosis</label>
+        <div class="val"><strong>Śiroroga — Vātaja-Pittaja Śiraḥśūla</strong></div>
+        <div style="font-size:0.82em;color:var(--brown-light);margin-top:5px;">
+          Vāta-dominant headache with Pitta involvement causing burning, throbbing pain in the Śiras (head). Ama in Rasavaha Srotas contributing to Śirovedanā.
+        </div>
+      </div>
+      <div class="field">
+        <label>Modern Correlation</label>
+        <div class="val">Migraine without aura (ICHD-3 criteria); probable hormonal trigger (menstrual migraine)</div>
+      </div>
+      <div class="field span2">
+        <label>Nidāna (Causative Factors)</label>
+        <div class="tag-list" style="margin-top:6px;">
+          <span class="tag primary">Vegadhāraṇa (suppression of natural urges)</span>
+          <span class="tag primary">Ratrijāgaraṇa (night awakening)</span>
+          <span class="tag primary">Divasvapna avoidance</span>
+          <span class="tag primary">Viruddha āhāra (incompatible foods)</span>
+          <span class="tag">Cintā (mental stress)</span>
+          <span class="tag">Śoka (grief/anxiety)</span>
+          <span class="tag">Excessive screen exposure</span>
+          <span class="tag">Irregular meal timing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Treatment Plan -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Cikitsā Sūtra (Treatment Plan)</h3>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="rx-box">
+      <h4>Śamana Cikitsā — Internal Medications</h4>
+      <div class="nadi-table" style="border:none;">
+        <div class="rx-row" style="background:var(--cream-2);padding:7px 10px;border-radius:7px;margin-bottom:8px;">
+          <span class="rx-name" style="font-weight:700;font-size:0.75em;text-transform:uppercase;letter-spacing:0.07em;color:var(--brown-light);">Medicine</span>
+          <span class="rx-dose" style="font-weight:700;font-size:0.75em;text-transform:uppercase;letter-spacing:0.07em;color:var(--brown-light);">Dose</span>
+          <span class="rx-timing" style="font-weight:700;font-size:0.75em;text-transform:uppercase;letter-spacing:0.07em;color:var(--brown-light);">Timing / Anupāna</span>
+        </div>
+        <div class="rx-row"><span class="rx-name">Pathyādi Kāḍha (Kwath)</span><span class="rx-dose">15 ml + 60 ml warm water</span><span class="rx-timing">Twice daily — before meals</span></div>
+        <div class="rx-row"><span class="rx-name">Śirahśūlādi Vajra Rasa</span><span class="rx-dose">125 mg</span><span class="rx-timing">Twice daily with honey + ghee</span></div>
+        <div class="rx-row"><span class="rx-name">Brahmi Ghrita</span><span class="rx-dose">5 ml</span><span class="rx-timing">Bedtime with warm milk</span></div>
+        <div class="rx-row"><span class="rx-name">Aśwagandhā Churṇa</span><span class="rx-dose">3 g</span><span class="rx-timing">Morning with warm milk (Vātaśamana)</span></div>
+        <div class="rx-row"><span class="rx-name">Shatāvari Churṇa</span><span class="rx-dose">3 g</span><span class="rx-timing">Evening with warm milk (hormonal support)</span></div>
+      </div>
+    </div>
+
+    <div class="rx-box" style="background:var(--green-soft);border-color:var(--green-border);border-left-color:var(--green-text);">
+      <h4>Śodhana / Bāhya Cikitsā (External / Purificatory)</h4>
+      <div class="rx-row"><span class="rx-name">Śirovasti</span><span class="rx-dose">Ksheerabala taila; 45 min retention</span><span class="rx-timing">7 consecutive days, monthly</span></div>
+      <div class="rx-row"><span class="rx-name">Nasya (Pratimarśa)</span><span class="rx-dose">Aṇu taila — 2 drops each nostril</span><span class="rx-timing">Daily morning, after steam inhalation</span></div>
+      <div class="rx-row"><span class="rx-name">Abhyaṅga (Self-massage)</span><span class="rx-dose">Bringāmalakādi taila on scalp + feet</span><span class="rx-timing">Nightly, 15 min before bed</span></div>
+      <div class="rx-row"><span class="rx-name">Netra Tarpana</span><span class="rx-dose">Triphala ghrita, 15 min</span><span class="rx-timing">Weekly (eye strain management)</span></div>
+    </div>
+
+    <!-- 11. Pathya-Apathya -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Pathya–Apathya (Diet & Lifestyle Guidance)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field good">
+        <label>Pathya — Recommended (Hita)</label>
+        <div class="tag-list" style="margin-top:6px;">
+          <span class="tag good">Warm, unctuous foods</span>
+          <span class="tag good">Moong dal khichdi</span>
+          <span class="tag good">Cow's ghee daily</span>
+          <span class="tag good">Warm sesame milk</span>
+          <span class="tag good">Ripe banana</span>
+          <span class="tag good">Pomegranate juice</span>
+          <span class="tag good">Regular meal times</span>
+          <span class="tag good">7–8 hrs sleep</span>
+          <span class="tag good">Prāṇāyāma daily</span>
+          <span class="tag good">Screen breaks every 30 min</span>
+        </div>
+      </div>
+      <div class="field alert">
+        <label>Apathya — Avoid (Ahita)</label>
+        <div class="tag-list" style="margin-top:6px;">
+          <span class="tag alert">Cold dairy & ice cream</span>
+          <span class="tag alert">Fasting / meal skipping</span>
+          <span class="tag alert">Excessive coffee &gt;1 cup</span>
+          <span class="tag alert">Alcohol</span>
+          <span class="tag alert">Sour, fermented foods</span>
+          <span class="tag alert">Direct sun exposure (noon)</span>
+          <span class="tag alert">Late-night screen use</span>
+          <span class="tag alert">Suppressing natural urges</span>
+          <span class="tag alert">Excess salt & spice</span>
+          <span class="tag alert">Strong perfumes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Yoga / Lifestyle -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Yoga & Lifestyle Prescription</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Āsana (Postures)</label>
+        <div class="val">Śavāsana (10 min AM); Paścimottānāsana; Balāsana; Supta Baddha Koṇāsana — 20 min daily</div>
+      </div>
+      <div class="field">
+        <label>Prāṇāyāma (Breathwork)</label>
+        <div class="val">Nāḍī Śodhana (10 min AM); Śītalī (cooling, 5 min when headache onset); Bhramari (PM, 5 min)</div>
+      </div>
+      <div class="field">
+        <label>Dhyāna / Mindfulness</label>
+        <div class="val">Yoga nidrā (10 min pre-sleep); body scan meditation; Trataka (candle gazing) 3×/week</div>
+      </div>
+      <div class="field span3">
+        <label>Dinacharya (Daily Routine)</label>
+        <div class="val">Rise before 6 AM; oil pulling (Kavala) with sesame oil 10 min; warm water first thing; avoid cold water bath; fixed bedtime 10:30 PM; digital detox after 9 PM</div>
+      </div>
+    </div>
+
+    <!-- 13. Investigations -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Investigations Advised</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Blood Investigations</label>
+        <div class="val">CBC, ESR · Thyroid profile (TSH, T3, T4) · Serum Vitamin D3 · Serum Ferritin · Serum Magnesium · Hormonal profile (Day 2–3: FSH, LH, Estradiol, AMH)</div>
+      </div>
+      <div class="field">
+        <label>Imaging</label>
+        <div class="val">MRI Brain with contrast (to rule out secondary causes); Cervical spine X-ray (AP + Lateral) — given neck stiffness</div>
+      </div>
+      <div class="field">
+        <label>Specialist Referral</label>
+        <div class="val">Neurologist review for MRI interpretation; Gynaecologist review for PCOD + hormonal migraine management</div>
+      </div>
+    </div>
+
+    <!-- 14. Prognosis -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Prognosis & Follow-Up (Sādhya-Asādhya)</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field accent">
+        <label>Prognosis (Āyurvedic)</label>
+        <div class="val"><strong>Kṛccha Sādhya</strong> — Curable with effort. Vāta-Pitta Śiraḥśūla with ama involvement; full compliance expected to yield 70–80% improvement in 3 months.</div>
+      </div>
+      <div class="field">
+        <label>Treatment Goals</label>
+        <div class="val">
+          1. Reduce migraine frequency to &lt;1×/month by Week 8<br>
+          2. Achieve Vāta pacification within 4 weeks<br>
+          3. Improve sleep quality by Week 2<br>
+          4. Hormonal regularisation in 3 cycles
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="followup-badge">Next Follow-Up: <strong>2 May 2025</strong> (2 weeks)</div>
+      <div class="followup-badge">Review investigations by: <strong>25 April 2025</strong></div>
+    </div>
+
+    <!-- 15. Doctor's Notes -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <h3>Physician's Notes</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="field">
+      <label>Clinical Observations</label>
+      <div class="val" style="font-style:italic;line-height:1.75;">
+        Patient is a highly driven professional with classic Vāta-Pitta constitution under chronic stress. The migraine pattern is consistent with Vataja Shirahshula with Pitta flare during premenstrual phase. Digital lifestyle and irregular Ahara are primary aggravating factors. Patient is motivated and willing to modify lifestyle. Monitor Sumatriptan usage; aim to taper off with Ayurvedic management within 3 months if frequency reduces. Discuss hormonal migraine management with gynaecologist at next review. No red flags for secondary headache identified clinically — MRI ordered as precaution.
+      </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="sig-block">
+      <div>
+        <div class="followup-badge" style="font-size:0.82em;">
+          Case sheet recorded electronically · Dhanvantari Ayurveda EMR v3.2
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div class="sig-line">Dr. Meenakshi Rao, BAMS, MD (Ayu)<br>Reg. No.: TN/AYU/2003/0441</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
