@@ -1,0 +1,26 @@
+{
+  "rec1": {
+    "statement": "Prefer gentle detox like warm water with ginger",
+    "verdict": "VALID",
+    "pages": [],
+    "reason": "no support found"
+  },
+  "rec2": {
+    "statement": "Avoid fasting; Vata needs nourishment",
+    "verdict": "VALID",
+    "pages": [],
+    "reason": "no support found"
+  },
+  "rec3": {
+    "statement": "Use warm oil massage (abhyanga)",
+    "verdict": "VALID",
+    "pages": [],
+    "reason": "no support found"
+  },
+  "rec4": {
+    "statement": "Stay warm and avoid cold exposure",
+    "verdict": "VALID",
+    "pages": [],
+    "reason": "no support found"
+  }
+}
